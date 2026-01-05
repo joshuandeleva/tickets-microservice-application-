@@ -1,0 +1,64 @@
+### SIMULATE USER REGISTER
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+    "email":"realdeleva999@gmail.com",
+    "password":"password1234",
+    "name":"john doe"
+}
+
+
+### LOGIN USER
+# @name login
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+    "email":"john1@gmail.com",
+    "password":"password1234"
+}
+
+### CREATE EVENT
+POST http://localhost:3000/events/create
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.access_token}}
+
+{
+    "title":"Maduro Airlifitng",
+    "description":"Maduro capture air lifitng",
+    "date":"2026-02-18",
+    "location":"caracas",
+    "capacity":150,
+    "price":50
+}
+
+### PUBLISH EVENT
+PUT http://localhost:3000/events/f6e01f5c-27ea-4be2-a396-11c14b9f54e9/event-publish
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.access_token}}
+
+
+
+
+### GET EVENTS
+GET http://localhost:3000/events
+Content-Type: application/json
+
+
+### MY TICKETS
+GET http://localhost:3000/ticket/my-tickets
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.access_token}}
+
+
+
+### MY TICKETS
+POST http://localhost:3000/ticket/purchase
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.access_token}}
+
+{
+    "eventId":"f6e01f5c-27ea-4be2-a396-11c14b9f54e9",
+    "quantity":1
+}
